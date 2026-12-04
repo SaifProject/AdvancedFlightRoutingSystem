@@ -32,8 +32,7 @@ double calculateDistance(double lat1, double lon1,
     double dLon = lon2 - lon1;
 
     double a = sin(dLat / 2) * sin(dLat / 2)
-             + cos(lat1) * cos(lat2)
-             * sin(dLon / 2) * sin(dLon / 2);
+             + cos(lat1) * cos(lat2) * sin(dLon / 2) * sin(dLon / 2);
 
     double c = 2 * atan2(sqrt(a), sqrt(1 - a));
 
@@ -70,7 +69,10 @@ void FlightGraph::loadAirports(string filename) {
         if (a.code.empty() || lat.empty() || lon.empty()) {
             continue;
         }
-
+// COnvert to doubbklr
+// try → Conversion করার চেষ্টা করে।
+// catch (...) → কোনো exception হলে সেটি ধরে।
+// continue → ভুল data বাদ দিয়ে পরের Airport-এ যায়।
         try {
             a.latitude = stod(lat);
             a.longitude = stod(lon);
@@ -94,7 +96,6 @@ void FlightGraph::loadAirports(string filename) {
     for (int i = 0; i < V; i++) {
 
         dist[i][i] = 0;
-
         nextAirport[i][i] = i;
     }
 
@@ -139,25 +140,15 @@ void FlightGraph::addFlight(int source,
 
 // Floyd-Warshall Algorithm
 void FlightGraph::floydWarshall() {
-
     for (int k = 0; k < V; k++) {
-
-        for (int i = 0; i < V; i++) {
-
+        for (int i = 0; i < V; i++) {   
             for (int j = 0; j < V; j++) {
-
-                if (dist[i][k] != INF &&
-                    dist[k][j] != INF) {
-
+                if (dist[i][k] != INF && dist[k][j] != INF) {
                     double newDistance =
                         dist[i][k] + dist[k][j];
-
                     if (newDistance < dist[i][j]) {
-
                         dist[i][j] = newDistance;
-
-                        nextAirport[i][j] =
-                            nextAirport[i][k];
+                        nextAirport[i][j] = nextAirport[i][k];
                     }
                 }
             }
@@ -192,7 +183,7 @@ void FlightGraph::showAirports() {
     }
 }
 
-// Display shortest distance matrix
+// Display  distance matrix
 void FlightGraph::showDistanceMatrix() {
 
     cout << "\n========== DISTANCE MATRIX ==========\n";
@@ -215,8 +206,7 @@ void FlightGraph::showDistanceMatrix() {
                 cout << setw(10) << "INF";
             }
             else {
-                cout << setw(10) << fixed
-                     << setprecision(1) << dist[i][j];
+                cout << setw(10) << fixed << setprecision(1) << dist[i][j];
             }
         }
 
@@ -261,7 +251,5 @@ void FlightGraph::showShortestRoute(
         cout << " -> " << airports[current].code;
     }
 
-    cout << "\nTotal Distance: "
-         << fixed << setprecision(2)
-         << dist[start][end] << " km\n";
+    cout << "\nTotal Distance: "<< fixed << setprecision(2)<< dist[start][end] << " km\n";
 }
