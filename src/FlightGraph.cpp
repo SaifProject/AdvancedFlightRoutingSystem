@@ -16,7 +16,7 @@ FlightGraph::FlightGraph() {
     V = 0;
 }
 
-// Calculate distance using Haversine Formula
+//..........Haversine Formula.............
 double calculateDistance(double lat1, double lon1,
                          double lat2, double lon2) {
 
@@ -39,7 +39,6 @@ double calculateDistance(double lat1, double lon1,
     return R * c;
 }
 
-// Load airport information from CSV
 void FlightGraph::loadAirports(string filename) {
 
     ifstream file(filename);
@@ -51,7 +50,7 @@ void FlightGraph::loadAirports(string filename) {
 
     string line;
 
-    // Skip header
+    // this line for skipp header...
     getline(file, line);
 
     while (getline(file, line)) {
@@ -69,10 +68,7 @@ void FlightGraph::loadAirports(string filename) {
         if (a.code.empty() || lat.empty() || lon.empty()) {
             continue;
         }
-// COnvert to doubbklr
-// try → Conversion করার চেষ্টা করে।
-// catch (...) → কোনো exception হলে সেটি ধরে।
-// continue → ভুল data বাদ দিয়ে পরের Airport-এ যায়।
+// COnvert to double data type
         try {
             a.latitude = stod(lat);
             a.longitude = stod(lon);
